@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ParsedPaper",
+  "type": "object",
+  "required": ["paper_id", "text", "sections", "links"],
+  "properties": {
+    "paper_id": { "type": "string" },
+    "text": { "type": "string" },
+    "sections": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["url", "kind"],
+        "properties": {
+          "url": { "type": "string" },
+          "kind": {
+            "type": "string",
+            "enum": ["project", "code", "dataset", "model", "demo", "other"]
+          }
+        }
+      }
+    },
+    "figures": { "type": "array", "items": { "type": "string" } },
+    "tables": { "type": "array", "items": { "type": "string" } }
+  }
+}
+

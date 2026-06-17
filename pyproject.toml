@@ -1,0 +1,27 @@
+[project]
+name = "paper-work"
+version = "0.1.0"
+description = "Skills-based workflow for CV and 3D paper discovery, method analysis, and reproducibility planning."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+llm = ["openai>=1.0.0"]
+pdf = ["pymupdf>=1.24.0"]
+web = ["fastapi>=0.111.0", "uvicorn>=0.30.0"]
+dev = ["pytest>=8.0.0", "ruff>=0.5.0"]
+
+[project.scripts]
+paper-work = "paper_work.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

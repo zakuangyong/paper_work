@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PaperRecord",
+  "type": "object",
+  "required": ["id", "title", "authors", "summary", "published", "categories"],
+  "properties": {
+    "id": { "type": "string" },
+    "title": { "type": "string" },
+    "authors": { "type": "array", "items": { "type": "string" } },
+    "summary": { "type": "string" },
+    "published": { "type": "string" },
+    "updated": { "type": "string" },
+    "categories": { "type": "array", "items": { "type": "string" } },
+    "primary_category": { "type": ["string", "null"] },
+    "abs_url": { "type": "string" },
+    "pdf_url": { "type": ["string", "null"] },
+    "project_url": { "type": ["string", "null"] },
+    "code_url": { "type": ["string", "null"] },
+    "discovery_reason": { "type": "string" }
+  }
+}
+

@@ -1,0 +1,26 @@
+[discovery]
+categories = ["cs.CV", "cs.LG", "cs.GR", "eess.IV", "cs.RO"]
+keywords = [
+  "3D reconstruction",
+  "3D segmentation",
+  "Gaussian Splatting",
+  "NeRF",
+  "point cloud segmentation",
+  "monocular depth",
+]
+max_results = 50
+
+[storage]
+raw_dir = "data/raw"
+processed_dir = "data/processed"
+reports_dir = "reports"
+
+[analysis]
+primary_domains = ["cv", "3d-reconstruction", "3d-segmentation"]
+require_structured_json = true
+
+[llm]
+provider = "openai"
+model = "gpt-4.1-mini"
+api_key = ""
+base_url = ""

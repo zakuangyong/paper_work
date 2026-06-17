@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExperimentPlan",
+  "type": "object",
+  "required": ["paper_id", "goal", "dataset", "steps", "success_criteria", "risks"],
+  "properties": {
+    "paper_id": { "type": "string" },
+    "goal": { "type": "string" },
+    "dataset": {
+      "type": "object",
+      "required": ["name", "subset"],
+      "properties": {
+        "name": { "type": "string" },
+        "subset": { "type": "string" },
+        "download_url": { "type": ["string", "null"] }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "python": { "type": ["string", "null"] },
+        "pytorch": { "type": ["string", "null"] },
+        "cuda": { "type": ["string", "null"] },
+        "gpu_memory_gb": { "type": ["number", "null"] }
+      }
+    },
+    "steps": { "type": "array", "items": { "type": "string" } },
+    "commands": { "type": "array", "items": { "type": "string" } },
+    "expected_artifacts": { "type": "array", "items": { "type": "string" } },
+    "metrics": { "type": "array", "items": { "type": "string" } },
+    "success_criteria": { "type": "string" },
+    "risks": { "type": "array", "items": { "type": "string" } }
+  }
+}
+

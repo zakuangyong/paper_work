@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReproducibilityScore",
+  "type": "object",
+  "required": ["paper_id", "grade", "score", "positive_signals", "risk_signals", "next_action"],
+  "properties": {
+    "paper_id": { "type": "string" },
+    "repo_url": { "type": ["string", "null"] },
+    "grade": { "type": "string", "enum": ["A", "B", "C", "D"] },
+    "score": { "type": "number", "minimum": 0, "maximum": 5 },
+    "positive_signals": { "type": "array", "items": { "type": "string" } },
+    "risk_signals": { "type": "array", "items": { "type": "string" } },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "python": { "type": ["string", "null"] },
+        "pytorch": { "type": ["string", "null"] },
+        "cuda": { "type": ["string", "null"] },
+        "package_manager": { "type": ["string", "null"] }
+      }
+    },
+    "weights_available": { "type": ["boolean", "null"] },
+    "dataset_instructions": { "type": ["string", "null"] },
+    "next_action": { "type": "string" }
+  }
+}
+
